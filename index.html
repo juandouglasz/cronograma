@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronograma Capilar</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <div id="title">
+        <div id="img">
+    <img  src="https://img.icons8.com/color/48/hello-kitty.png" alt="hello-kitty"/></div>
+        <h1>Cronograma Capilar</h1>
+        
+      </div>
+    </header>
+
+    <div class="paragrafo">
+      <p><input type="checkbox" class="caixa"> Domingo finalização</p>
+      <p><input type="checkbox" class="caixa"> Segunda umectação</p>
+      <p><input type="checkbox" class="caixa"> Terça finalização</p>
+      <p><input type="checkbox" class="caixa"> Quarta óleo</p>
+      <p><input type="checkbox" class="caixa"> Quinta penteado</p>
+      <p><input type="checkbox" class="caixa"> Sexta umectação</p>
+      <p><input type="checkbox" class="caixa"> Sábado hidratação com creme</p>
+      <p><input type="checkbox" class="caixa"> Sábado acidificação</p>
+      <p><input type="checkbox" class="caixa"> Queratina 1 vez no mês</p>
+   
+    </div>
+<img width="64" height="64" src="https://img.icons8.com/dusk/64/kuromi.png" alt="kuromi"/>
+    <button id="botao-completo" disabled>Completo</button>
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const botao = document.getElementById('botao-completo');
+
+    function verificarTodosMarcados() {
+      const todosMarcados = [...checkboxes].every(cb => cb.checked);
+      botao.disabled = !todosMarcados;
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', verificarTodosMarcados);
+    });
+
+    botao.addEventListener('click', () => {
+      window.location.href = 'parabens.html';
+      setTimeout(() => {
+        window.location.href = window.location.pathname;
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
